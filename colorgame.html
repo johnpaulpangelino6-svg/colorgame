@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<div class="color-controls" id="toggleArea">
+    <label class="color-toggle"><input type="checkbox" checked value="red"><span style="color:red">RED</span></label>
+    <label class="color-toggle"><input type="checkbox" checked value="orange"><span style="color:orange">ORANGE</span></label>
+    <label class="color-toggle"><input type="checkbox" checked value="gold"><span style="color:#ffcc00">YELLOW</span></label>
+    <label class="color-toggle"><input type="checkbox" checked value="green"><span style="color:green">GREEN</span></label>
+    <label class="color-toggle"><input type="checkbox" checked value="blue"><span style="color:blue">BLUE</span></label>
+    <label class="color-toggle"><input type="checkbox" checked value="purple"><span style="color:purple">PURPLE</span></label>
+</div>
+
+
+
+<title>ONLINE DICE - Color Dice</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Open+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--bg-blue:#7bbfff;
+--panel-bg:rgba(66,165,245,0.7);
+--border-white:rgba(255,255,255,0.6);
+--btn-cyan:linear-gradient(to bottom,#42f2ff,#00c2ff);
+--btn-yellow:linear-gradient(to bottom,#ffeb3b,#fbc02d);
+}
+
+body{
+margin:0;
+padding:20px;
+font-family: Arial, sans-serif;
+
+/* FIXED BACKGROUND */
+background-color:#7bbfff;
+background-image: radial-gradient(circle, rgba(255,255,255,0.1) 2px, transparent 2px);
+background-size: 40px 40px;
+background-attachment:fixed;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+min-height:100vh;
+}
+
+/* OVERLAY */
+
+#luckyOverlay{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#7bbfff;
+z-index:9999;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.lucky-text{
+font-family:'Luckiest Guy';
+color:white;
+font-size:48px;
+margin-bottom:30px;
+}
+
+.lucky-slots{
+display:flex;
+gap:15px;
+}
+
+.slot-box{
+width:55px;
+height:55px;
+background:rgba(255,255,255,0.3);
+border:4px solid rgba(255,255,255,0.8);
+border-radius:8px;
+}
+
+.shake-roll{
+animation:shakeDice .1s infinite alternate;
+}
+
+/* UPDATED SIZE AND APPEARANCE STRIP */
+.color-list-strip{
+width: 96%;
+margin: 10px auto 0 auto;
+padding: 8px 10px;
+background-color: #1e90ff; /* Deep Sky Blue matching image_2dfb60.png */
+border-radius: 6px;
+text-align: center;
+color: white;
+font-family: 'Open Sans', sans-serif;
+font-weight: 800;
+font-size: 14px; /* Reduced size to match reference image scale */
+box-sizing: border-box;
+box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.color-list-strip span {
+    font-weight: 800;
+}
+
+@keyframes shakeDice{
+0%{transform:translate(2px,2px)}
+100%{transform:translate(-2px,-2px)}
+}
+
+/* MAIN */
+
+#mainWrapper{
+display:flex;
+flex-direction:column;
+align-items:center;
+max-width:680px; /* narrowed to match image aspect ratio */
+width:100%;
+}
+
+.logo-header{
+margin-top: 10px;
+margin-bottom:15px;
+max-width:320px; /* Sized to match header proportions */
+}
+
+.logo-header img{
+width:100%;
+filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+}
+
+.main-container{
+width:100%;
+background:var(--panel-bg);
+border: 2px solid var(--border-white);
+outline: 1px solid rgba(0,0,0,0.05); /* subtle inner edge */
+border-radius:15px;
+padding: 20px 30px;
+margin-bottom:20px;
+box-sizing: border-box;
+box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.section-title{
+font-family:'Luckiest Guy';
+color:white;
+font-size:24px;
+margin-top: 0;
+margin-bottom:15px;
+text-align:center;
+letter-spacing: 1px;
+}
+
+.controls-row{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+select{
+flex:1;
+font-family:'Luckiest Guy';
+font-size:16px;
+padding:10px;
+border:2.5px solid #1e90ff;
+border-radius:6px;
+color:#1e90ff;
+background-color: white;
+cursor: pointer;
+}
+
+.dice-display{
+display:flex;
+justify-content:center;
+gap:15px;
+margin: 15px 0 25px 0;
+min-height: 85px;
+}
+
+.die{
+width:70px;
+height:70px;
+border-radius:12px;
+border:6px solid white; /* Thick white border matching image_2df03d.png */
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.dot{
+width:8px;
+height:8px;
+background:white;
+border-radius:50%;
+}
+
+.btn{
+font-family:'Luckiest Guy';
+font-size:22px;
+width:100%;
+padding:12px;
+margin:5px 0;
+border:3px solid white;
+border-radius:10px;
+cursor:pointer;
+color:white;
+text-transform: uppercase;
+}
+
+.btn-cyan{
+background:var(--btn-cyan);
+}
+
+.btn-yellow{
+background: #ffdb15; /* Bright yellow matching ROLL AGAIN button */
+background-image: linear-gradient(to bottom, #ffeb3b, #fbc02d);
+border-color: white;
+box-shadow: 0 4px 0px #e0a800;
+}
+
+.btn-yellow:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0px #e0a800;
+}
+
+.color-controls{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin-bottom: 20px;
+}
+
+.color-toggle{
+    background: rgba(255,255,255,0.2);
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.color-toggle span{
+font-family:'Luckiest Guy';
+font-size:16px;
+}
+
+.upload-box{
+margin-top:3px;
+padding:5px;
+background:rgba(150,150,150,0.2);
+border: 1px dashed white;
+border-radius:10px;
+text-align:center;
+color:white;
+font-size: 12px;
+font-weight: bold;
+}
+/* INFO SECTIONS STYLING */
+.info-section {
+    width: 100%;
+    background: var(--panel-bg);
+    border: 3px solid var(--border-white);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.info-section h2 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.info-section p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 10px 0;
+}
+
+.color-text-large {
+    font-weight: 800;
+    margin-top: 10px;
+    display: block;
+}
+/* INFO SECTIONS STYLING */
+.info-section {
+    width: 100%;
+    background: rgba(66, 165, 245, 0.75); /* Matching the blue transparency */
+    border: 3px solid rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+    color: white;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.info-section h2 {
+    font-family: 'Luckiest Guy', cursive;
+    font-size: 26px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    letter-spacing: 1.5px;
+}
+
+.info-section p {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700; /* Bolder weight as seen in image */
+    line-height: 1.5;
+    margin: 15px 0;
+}
+
+.color-legend {
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="luckyOverlay">
+<div class="lucky-text" id="overlayLabel">ROLLING...</div>
+<div class="lucky-slots" id="overlaySlots"></div>
+</div>
+
+<div id="mainWrapper">
+
+<div class="logo-header">
+<img id="siteLogo" src="https://media.discordapp.net/attachments/1283797596179140721/1479499823936966748/image.png">
+</div>
+
+<div class="main-container">
+
+<div class="section-title">ROLL COLOR DICE</div>
+
+<div class="controls-row">
+<select id="diceCount">
+<option value="1">1 DICE</option>
+<option value="2">2 DICE</option>
+<option value="3" selected>3 DICE</option>
+<option value="4">4 DICE</option>
+</select>
+
+<select disabled>
+<option>COLOR DICE</option>
+</select>
+</div>
+
+<div id="diceArea" class="dice-display">
+    <div class="die" style="background-color: blue;"><div class="dot"></div></div>
+    <div class="die" style="background-color: orange;"><div class="dot"></div></div>
+    <div class="die" style="background-color: green;"><div class="dot"></div></div>
+</div>
+
+<button class="btn btn-cyan">TRY TIME KILLER!</button>
+<button id="rollBtn" class="btn btn-yellow">ROLL AGAIN !</button>
+
+    <div class="color-list-strip">
+        Possible colors are: 
+        <span style="color:#FF0000">Red</span>, 
+        <span style="color:#FFA500">Orange</span>, 
+        <span style="color:#FFFF00">Yellow</span>, 
+        <span style="color:#008000">Green</span>, 
+        <span style="color:#0000FF">Blue</span> and 
+        <span style="color:#FF00FF">Purple</span>.
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>HOW DO THESE VIRTUAL DICE WORK?</h2>
+    <p>This website uses virtual dice created with an algorithm that assigns equal probabilities to every possible outcome. By clicking on the "Roll Again" button you can re-roll all the dice on this page.</p>
+    <p>This page allows you to choose any number of dice between 1 and 100, each having 6 sides and 6 possible colors:</p>
+    <div class="color-legend">
+        <span style="color:#FF0000">Red</span>, 
+        <span style="color:#FFA500">Orange</span>, 
+        <span style="color:#FFFF00">Yellow</span>, 
+        <span style="color:#00FF00">Green</span>, 
+        <span style="color:#0000FF">Blue</span> and 
+        <span style="color:#800080">Purple</span>.
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>ABOUT US</h2>
+    <p>Online-Dice.com is an online dice simulator that anyone can use to roll virtual dice when no real dice are available. With this free simulator you can roll dice for online games, board games, or any other game of chance.</p>
+</div>
+
+<div class="upload-box">
+LOGO 
+<input type="file" id="logoUpload" accept="image/*"> 
+</div>
+
+<div class="upload-box">
+BACKGROUND 
+<input type="file" id="bgUpload" accept="image/*"> 
+</div>
+
+<div class="upload-box">
+ROLL SOUND 
+<input type="file" id="audioFile" accept="audio/*">
+</div>
+
+</div>
+
+<audio id="diceSound"></audio>
+
+<script>
+const rollBtn=document.getElementById('rollBtn');
+const luckyOverlay=document.getElementById('luckyOverlay');
+const overlaySlots=document.getElementById('overlaySlots');
+const overlayLabel=document.getElementById('overlayLabel');
+const diceArea=document.getElementById('diceArea');
+const countSelect=document.getElementById('diceCount');
+const diceSound=document.getElementById('diceSound');
+const audioFile=document.getElementById('audioFile');
+const logoUpload=document.getElementById("logoUpload");
+const bgUpload=document.getElementById("bgUpload");
+const siteLogo=document.getElementById("siteLogo");
+
+const phrases=["LETS GO!","WHAT COLOR?","FEELING LUCKY?","ROLLING..."];
+
+const colorMap={
+red:'#ff0000',
+orange:'#ffa500',
+gold:'#ffff00',
+green:'#008000',
+blue:'#0000ff',
+purple:'#800080'
+};
+
+window.onload=()=>{
+    const savedLogo=localStorage.getItem("dice_logo");
+    if(savedLogo) siteLogo.src=savedLogo;
+
+    const savedBG=localStorage.getItem("dice_bg");
+    if(savedBG){
+        document.body.style.backgroundImage=`url(${savedBG})`;
+        document.body.style.backgroundSize="cover";
+    }
+    loadSavedSound();
+}
+
+logoUpload.addEventListener("change",e=>{
+    const file=e.target.files[0];
+    const reader=new FileReader();
+    reader.onload=ev=>{
+        localStorage.setItem("dice_logo",ev.target.result);
+        siteLogo.src=ev.target.result;
+    }
+    reader.readAsDataURL(file);
+});
+
+bgUpload.addEventListener("change",e=>{
+    const file=e.target.files[0];
+    const reader=new FileReader();
+    reader.onload=ev=>{
+        localStorage.setItem("dice_bg",ev.target.result);
+        document.body.style.backgroundImage=`url(${ev.target.result})`;
+        document.body.style.backgroundSize="cover";
+    }
+    reader.readAsDataURL(file);
+});
+
+let db;
+const request=indexedDB.open("DiceSoundDB",1);
+request.onupgradeneeded=e=>{
+    db=e.target.result;
+    db.createObjectStore("sounds",{keyPath:"id"});
+};
+request.onsuccess=e=>{ db=e.target.result; };
+
+function loadSavedSound(){
+    if(!db) return;
+    const tx=db.transaction(["sounds"],"readonly");
+    const store=tx.objectStore("sounds");
+    const req=store.get("rollSound");
+    req.onsuccess=()=>{
+        if(req.result){
+            diceSound.src=URL.createObjectURL(req.result.data);
+        }
+    }
+}
+
+audioFile.addEventListener("change",e=>{
+    const file=e.target.files[0];
+    diceSound.src=URL.createObjectURL(file);
+    const tx=db.transaction(["sounds"],"readwrite");
+    const store=tx.objectStore("sounds");
+    store.put({ id:"rollSound", data:file });
+});
+
+rollBtn.onclick=()=>{
+    const activeColors=[...document.querySelectorAll('#toggleArea input:checked')].map(x=>x.value);
+    if(activeColors.length===0){
+        alert("Select at least one color!");
+        return;
+    }
+    if(diceSound.src){
+        diceSound.currentTime=0;
+        diceSound.play();
+    }
+    overlayLabel.innerText=phrases[Math.floor(Math.random()*phrases.length)];
+    luckyOverlay.style.display="flex";
+    overlaySlots.innerHTML="";
+    let count=parseInt(countSelect.value);
+    for(let i=0;i<count;i++){
+        let slot=document.createElement("div");
+        slot.className="slot-box shake-roll";
+        overlaySlots.appendChild(slot);
+    }
+    setTimeout(()=>{
+        luckyOverlay.style.display="none";
+        diceArea.innerHTML="";
+        for(let i=0;i<count;i++){
+            let die=document.createElement("div");
+            die.className="die";
+            let color=activeColors[Math.floor(Math.random()*activeColors.length)];
+            die.style.backgroundColor=colorMap[color];
+            die.innerHTML='<div class="dot"></div>';
+            diceArea.appendChild(die);
+        }
+    },1000);
+}
+</script>
+
+</body>
+</html>
